@@ -11,6 +11,9 @@ import TetrahedralPlusOneSquare.Quartic.D3
 import TetrahedralPlusOneSquare.Quartic.D11
 import TetrahedralPlusOneSquare.Quartic.D66
 
+/-! Section 5 of the paper. The image of an element and its conjugate
+have positive product and positive sum, so both real images are positive. -/
+
 namespace TetrahedralPlusOneSquare.NormEleven
 """
 TEMPLATE = """theorem norm_positive (x : R) (hH : relH x=11) (hK : relK x=0)

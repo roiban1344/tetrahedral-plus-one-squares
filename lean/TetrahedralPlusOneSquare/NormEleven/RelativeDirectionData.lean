@@ -8,6 +8,11 @@ import TetrahedralPlusOneSquare.Quartic.D3
 import TetrahedralPlusOneSquare.Quartic.D11
 import TetrahedralPlusOneSquare.Quartic.D66
 
+/-! Section 8 of the paper. Derive the divisibility of a general unit
+direction, the orbit congruences, and the linear term on each residue
+class used by the uniqueness lemma. Concrete choices of the direction
+and base points are checked in `ParityDirectionData`. -/
+
 namespace TetrahedralPlusOneSquare.NormEleven.NormProjection1
 open Quartic1 R
 def coord (j : Fin 4) : R →ₗ[ℤ] ℤ where

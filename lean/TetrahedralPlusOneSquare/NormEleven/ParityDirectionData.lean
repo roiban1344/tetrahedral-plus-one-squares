@@ -7,6 +7,10 @@ import TetrahedralPlusOneSquare.Quartic.D3
 import TetrahedralPlusOneSquare.Quartic.D11
 import TetrahedralPlusOneSquare.Quartic.D66
 
+/-! Sections 8–9 of the paper. For each choice of unit step, check the
+coordinates of its base points and instantiate the uniqueness lemma.
+The general direction and orbit congruences are in `RelativeDirectionData`. -/
+
 set_option maxRecDepth 20000
 set_option maxHeartbeats 0
 namespace TetrahedralPlusOneSquare.NormEleven
