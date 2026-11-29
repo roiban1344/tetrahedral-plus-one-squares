@@ -23,7 +23,7 @@ $$n\in\{0,\ 5,\ 8,\ 22,\ 24,\ 63,\ 13775\}$$
 証明は Lean 4 と Mathlib で形式化されている。
 
 ```lean
-theorem Tetrahedral.tetrahedral_add_one_eq_sq_iff (n : ℕ) :
+theorem TetrahedralPlusOneSquare.tetrahedral_add_one_eq_sq_iff (n : ℕ) :
     (∃ m : ℕ, (n * (n + 1) * (n + 2) / 6 + 1 : ℚ) = m ^ 2) ↔
       n = 0 ∨ n = 5 ∨ n = 8 ∨ n = 22 ∨ n = 24 ∨ n = 63 ∨ n = 13775
 ```
@@ -67,8 +67,10 @@ lake build
 lake env lean Check.lean
 ```
 
+主定理は `import TetrahedralPlusOneSquare` で使えます。証明は [`Classification.lean`](lean/TetrahedralPlusOneSquare/Classification.lean) から読み始めると、五つの分岐をたどれます。
+
 `Check.lean` は定理を改めて述べ、依存する公理を表示する。
-`lean/Tetrahedral/NormEleven/` の証明の一部は、`scripts/` のスクリプトが生成したものである。
+`lean/TetrahedralPlusOneSquare/NormEleven/` の証明の一部は、`scripts/` のスクリプトが生成したものである。
 これらも通常の Lean の証明であり、カーネルが検査する。
 CI はスクリプトを再実行し、生成されるファイルが変わらないことも確かめる。
 
@@ -76,7 +78,7 @@ CI はスクリプトを再実行し、生成されるファイルが変わら�
 
 | パス | 内容 |
 |---|---|
-| `lean/Tetrahedral/` | Lean の証明 |
+| `lean/TetrahedralPlusOneSquare/` | Lean の証明 |
 | `lean/Check.lean` | 定理の文と公理の確認 |
 | `scripts/` | Lean の証明の一部を生成するスクリプト |
 | `paper/` | [日本語版](paper/ja/tetrahedral-plus-one-squares-ja.tex)と[英語版](paper/en/tetrahedral-plus-one-squares-en.tex)の LaTeX 原稿 |
