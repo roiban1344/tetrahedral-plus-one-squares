@@ -1249,7 +1249,8 @@ $66$ & $1$ & $66$ & $63$\\
 
 最終定理は次の形をしている。割り算は有理数 $\Q$ の中で行う。
 \begin{verbatim}
-theorem TetrahedralPlusOneSquare.tetrahedral_add_one_eq_sq_iff (n : ℕ) :
+theorem TetrahedralPlusOneSquare.tetrahedral_add_one_eq_sq_iff
+    (n : ℕ) :
     (∃ m : ℕ, (n * (n + 1) * (n + 2) / 6 + 1 : ℚ) = m ^ 2) ↔
       n = 0 ∨ n = 5 ∨ n = 8 ∨ n = 22 ∨ n = 24 ∨ n = 63 ∨ n = 13775
 \end{verbatim}
