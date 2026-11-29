@@ -1,5 +1,5 @@
-name = "Tetrahedral"
-defaultTargets = ["Tetrahedral"]
+name = "TetrahedralPlusOneSquare"
+defaultTargets = ["TetrahedralPlusOneSquare"]
 
 [leanOptions]
 autoImplicit = false
@@ -10,4 +10,4 @@ scope = "leanprover-community"
 rev = "v4.34.1"
 
 [[lean_lib]]
-name = "Tetrahedral"
+name = "TetrahedralPlusOneSquare"
