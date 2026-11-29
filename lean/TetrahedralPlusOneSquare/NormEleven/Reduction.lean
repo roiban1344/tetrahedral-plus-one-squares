@@ -1,6 +1,11 @@
 import TetrahedralPlusOneSquare.NormEleven.SmallNorm
 
-/-! Direct classification of the required norm-eleven orbits. -/
+/-! Sections 5–6 of the paper. In every order, move the element to the real
+window, preserve both norm coefficients, then bound the two coordinates of
+its trace. `SmallNorm` lists the representatives in that window. The final
+step is specific to each branch: in particular, the second representative
+for `d = 2` still has its own orbit, while the second for `d = 11` is a
+translate of the first. -/
 
 namespace TetrahedralPlusOneSquare.NormEleven.Window1
 open Quartic1 R
@@ -16,13 +21,13 @@ theorem norm_eleven_positive (x : R) (hH : relH x=11) (hK : relK x=0) (hx : 0<si
   have hp : sig v*sig (tau v)=11 := by rw [sig_tau,hvH,hvK]; norm_num
   have ht : 2*((v 0:ℝ)+(v 1:ℝ)*cR)=sig v+sig (tau v) := by
     simp only [sig,tau_apply0,tau_apply1,tau_apply2,tau_apply3]; push_cast; ring
-  obtain ⟨hAp,hA⟩ := NormWindow.trace_window _ _ _ 11 Lam hp hpos (by norm_num) ht hlo hhi.le
   have hQ := NormWindow.norm_minus_two_nonnegative 22 9 6 (v 2) (v 3)
     (by norm_num) (by norm_num)
   have hab : 0≤v 0*v 1 := by
     have hk := hvK; simp only [relK] at hk; nlinarith only [hk,hQ]
-  obtain ⟨ha,hb⟩ := NormWindow.coefficients_nonnegative _ _ cR cR_pos hab hAp
-  have hsmall := Quartic1.small_norm_eleven v hvH hvK ha hb (by nlinarith [hA,Lam_coarse])
+  obtain ⟨ha, hb, hbound⟩ :=
+    NormWindow.coordinate_window cR_pos hab hp hpos (by norm_num) ht hlo hhi.le
+  have hsmall := Quartic1.small_norm_eleven v hvH hvK ha hb (by nlinarith [hbound, Lam_coarse])
   rcases hsmall with he|he
   · exact ⟨i,Or.inl (by rw [hback,he])⟩
   · exact ⟨i,Or.inr (by rw [hback,he])⟩
@@ -42,13 +47,13 @@ theorem norm_eleven_positive (x : R) (hH : relH x=11) (hK : relK x=0) (hx : 0<si
   have hp : sig v*sig (tau v)=11 := by rw [sig_tau,hvH,hvK]; norm_num
   have ht : 2*((v 0:ℝ)+(v 1:ℝ)*cR)=sig v+sig (tau v) := by
     simp only [sig,tau_apply0,tau_apply1,tau_apply2,tau_apply3]; push_cast; ring
-  obtain ⟨hAp,hA⟩ := NormWindow.trace_window _ _ _ 11 Lam hp hpos (by norm_num) ht hlo hhi.le
   have hQ := NormWindow.norm_minus_two_nonnegative 5 3 3 (v 2) (v 3)
     (by norm_num) (by norm_num)
   have hab : 0≤v 0*v 1 := by
     have hk := hvK; simp only [relK] at hk; nlinarith only [hk,hQ]
-  obtain ⟨ha,hb⟩ := NormWindow.coefficients_nonnegative _ _ cR cR_pos hab hAp
-  have hsmall := Quartic2.small_norm_eleven v hvH hvK ha hb (by nlinarith [hA,Lam_coarse])
+  obtain ⟨ha, hb, hbound⟩ :=
+    NormWindow.coordinate_window cR_pos hab hp hpos (by norm_num) ht hlo hhi.le
+  have hsmall := Quartic2.small_norm_eleven v hvH hvK ha hb (by nlinarith [hbound, Lam_coarse])
   rcases hsmall with he|he|he|he
   · exact ⟨i,Or.inr (Or.inl (by rw [hback,he]))⟩
   · exact ⟨i,Or.inl (by rw [hback,he])⟩
@@ -70,13 +75,13 @@ theorem norm_eleven_positive (x : R) (hH : relH x=11) (hK : relK x=0) (hx : 0<si
   have hp : sig v*sig (tau v)=11 := by rw [sig_tau,hvH,hvK]; norm_num
   have ht : 2*((v 0:ℝ)+(v 1:ℝ)*cR)=sig v+sig (tau v) := by
     simp only [sig,tau_apply0,tau_apply1,tau_apply2,tau_apply3]; push_cast; ring
-  obtain ⟨hAp,hA⟩ := NormWindow.trace_window _ _ _ 11 Lam hp hpos (by norm_num) ht hlo hhi.le
   have hQ := NormWindow.norm_minus_two_nonnegative 0 1 2 (v 2) (v 3)
     (by norm_num) (by norm_num)
   have hab : 0≤v 0*v 1 := by
     have hk := hvK; simp only [relK] at hk; nlinarith only [hk,hQ]
-  obtain ⟨ha,hb⟩ := NormWindow.coefficients_nonnegative _ _ cR cR_pos hab hAp
-  have hsmall := Quartic3.small_norm_eleven v hvH hvK ha hb (by nlinarith [hA,Lam_coarse])
+  obtain ⟨ha, hb, hbound⟩ :=
+    NormWindow.coordinate_window cR_pos hab hp hpos (by norm_num) ht hlo hhi.le
+  have hsmall := Quartic3.small_norm_eleven v hvH hvK ha hb (by nlinarith [hbound, Lam_coarse])
   rcases hsmall with he|he
   · exact ⟨i,Or.inl (by rw [hback,he])⟩
   · exact ⟨i,Or.inr (by rw [hback,he])⟩
@@ -96,13 +101,14 @@ theorem norm_eleven_positive (x : R) (hH : relH x=11) (hK : relK x=0) (hx : 0<si
   have hp : sig v*sig (tau v)=11 := by rw [sig_tau,hvH,hvK]; norm_num
   have ht : 2*((v 0:ℝ)+(v 1:ℝ)*cR)=sig v+sig (tau v) := by
     simp only [sig,tau_apply0,tau_apply1,tau_apply2,tau_apply3]; push_cast; ring
-  obtain ⟨hAp,hA⟩ := NormWindow.trace_window _ _ _ 11 Lam hp hpos (by norm_num) ht hlo hhi.le
+  -- In this basis the last coordinate multiplies ωθ/11.
   have hQ := NormWindow.norm_minus_two_nonnegative 8 1 66 (11*v 2) (v 3)
     (by norm_num) (by norm_num)
   have hab : 0≤v 0*v 1 := by
     have hk := hvK; simp only [relK] at hk; nlinarith only [hk,hQ]
-  obtain ⟨ha,hb⟩ := NormWindow.coefficients_nonnegative _ _ cR cR_pos hab hAp
-  have hsmall := Quartic11.small_norm_eleven v hvH hvK ha hb (by nlinarith [hA,Lam_coarse])
+  obtain ⟨ha, hb, hbound⟩ :=
+    NormWindow.coordinate_window cR_pos hab hp hpos (by norm_num) ht hlo hhi.le
+  have hsmall := Quartic11.small_norm_eleven v hvH hvK ha hb (by nlinarith [hbound, Lam_coarse])
   rcases hsmall with he|he
   · exact ⟨i,by rw [hback,he]⟩
   · refine ⟨i-1,?_⟩
@@ -124,13 +130,13 @@ theorem norm_eleven_positive (x : R) (hH : relH x=11) (hK : relK x=0) (hx : 0<si
   have hp : sig v*sig (tau v)=11 := by rw [sig_tau,hvH,hvK]; norm_num
   have ht : 2*((v 0:ℝ)+(v 1:ℝ)*cR)=sig v+sig (tau v) := by
     simp only [sig,tau_apply0,tau_apply1,tau_apply2,tau_apply3]; push_cast; ring
-  obtain ⟨hAp,hA⟩ := NormWindow.trace_window _ _ _ 11 Lam hp hpos (by norm_num) ht hlo hhi.le
   have hQ := NormWindow.norm_minus_two_nonnegative 63 19 11 (v 2) (v 3)
     (by norm_num) (by norm_num)
   have hab : 0≤v 0*v 1 := by
     have hk := hvK; simp only [relK] at hk; nlinarith only [hk,hQ]
-  obtain ⟨ha,hb⟩ := NormWindow.coefficients_nonnegative _ _ cR cR_pos hab hAp
-  have hsmall := Quartic66.small_norm_eleven v hvH hvK ha hb (by nlinarith [hA,Lam_coarse])
+  obtain ⟨ha, hb, hbound⟩ :=
+    NormWindow.coordinate_window cR_pos hab hp hpos (by norm_num) ht hlo hhi.le
+  have hsmall := Quartic66.small_norm_eleven v hvH hvK ha hb (by nlinarith [hbound, Lam_coarse])
   exact ⟨i,by rw [hback,hsmall]⟩
 end TetrahedralPlusOneSquare.NormEleven.Window66
 

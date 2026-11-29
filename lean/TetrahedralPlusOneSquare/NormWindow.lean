@@ -108,6 +108,18 @@ theorem coefficients_nonnegative (a b : ℤ) (s : ℝ) (hs : 0<s)
     have hp := mul_nonpos_of_nonpos_of_nonneg hb hs.le
     exfalso; linarith
 
+/-- The trace of a centered point bounds its first two coordinates. If their
+product is nonnegative, both coordinates are nonnegative as well. -/
+theorem coordinate_window {a b : ℤ} {s S T N L : ℝ}
+    (hs : 0 < s) (hab : 0 ≤ a * b)
+    (hprod : S * T = N) (hS : 0 < S) (hN : 0 < N)
+    (htrace : 2 * ((a : ℝ) + (b : ℝ) * s) = S + T)
+    (hlo : N ≤ S ^ 2 * L) (hhi : S ^ 2 ≤ N * L) :
+    0 ≤ a ∧ 0 ≤ b ∧ 4 * ((a : ℝ) + (b : ℝ) * s) ^ 2 ≤ N * (L + 3) := by
+  obtain ⟨htrace_pos, hbound⟩ := trace_window S T _ N L hprod hS hN htrace hlo hhi
+  obtain ⟨ha, hb⟩ := coefficients_nonnegative a b s hs hab htrace_pos
+  exact ⟨ha, hb, hbound⟩
+
 theorem norm_minus_two_nonnegative (p q e c t : ℤ) (hn : p^2-e*q^2= -2)
     (hq : 0<q) : 0≤q*c^2+2*p*c*t+e*q*t^2 := by
   have hf := norm_minus_two_form p q e c t hn
